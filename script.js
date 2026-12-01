@@ -64,8 +64,8 @@ function paintLegend() {
 
 /* ---------- Iridescent heat layer ---------- */
 
-const BASE_ALPHA = 0.05;
-const SHIMMER = 22; // how far (in LUT steps) the prism sheen can shift hues
+const BASE_ALPHA = 0.034;
+const SHIMMER = 40; // how far (in LUT steps) the prism sheen can shift hues
 const MAX_SPARKS = 26;
 
 function radiusForZoom(zoom) {
