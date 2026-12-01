@@ -64,12 +64,12 @@ function paintLegend() {
 
 /* ---------- Iridescent heat layer ---------- */
 
-const BASE_ALPHA = 0.075;
+const BASE_ALPHA = 0.05;
 const SHIMMER = 22; // how far (in LUT steps) the prism sheen can shift hues
 const MAX_SPARKS = 26;
 
 function radiusForZoom(zoom) {
-  return Math.max(9, Math.min(60, 15 * Math.pow(2, (zoom - 11) * 0.7)));
+  return Math.max(12, Math.min(70, 21 * Math.pow(2, (zoom - 11) * 0.7)));
 }
 
 const IridescentHeat = L.Layer.extend({
@@ -372,24 +372,11 @@ const map = L.map("map", {
 
 map.createPane("heat").style.zIndex = 350;
 map.getPane("heat").classList.add("leaflet-heat-pane");
-map.createPane("labels").style.zIndex = 450;
-map.getPane("labels").style.pointerEvents = "none";
-
-const cartoAttribution =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ' +
-  '&copy; <a href="https://carto.com/attributions">CARTO</a>';
-
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {
-  subdomains: "abcd",
-  maxZoom: 20,
-  attribution: cartoAttribution
-}).addTo(map);
-
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", {
-  subdomains: "abcd",
-  maxZoom: 20,
-  pane: "labels",
-  opacity: 0.65
+// Standard OpenStreetMap tiles, darkened with a CSS filter (see style.css),
+// so the dashboard needs no API key.
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 
 function neighborhoodName(feature) {
