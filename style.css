@@ -367,6 +367,61 @@ body {
     drop-shadow(-3px 0 0 rgba(70, 210, 255, 0.28));
 }
 
+/* Area labels (North Side, The Loop, ...) */
+
+.area-label {
+  pointer-events: none;
+}
+
+.area-label span {
+  display: block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(226, 220, 255, 0.62);
+  text-shadow:
+    0 0 6px rgba(7, 6, 11, 0.95),
+    0 0 14px rgba(7, 6, 11, 0.85);
+  transition: opacity 0.3s ease, font-size 0.3s ease;
+}
+
+.area-label--loop span {
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.24em;
+}
+
+.area-label--water span {
+  font-weight: 500;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.18em;
+  color: rgba(150, 200, 255, 0.45);
+  font-size: 0.95rem;
+}
+
+#map[data-zoom="10"] .area-label span {
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+}
+
+#map[data-zoom="12"] .area-label span {
+  font-size: 0.95rem;
+}
+
+#map[data-zoom="13"] .area-label span {
+  font-size: 1.05rem;
+  opacity: 0.55;
+}
+
+#map[data-zoom="14"] .area-label span,
+#map[data-zoom="15"] .area-label span,
+#map[data-zoom="16"] .area-label span {
+  opacity: 0;
+}
+
 .leaflet-tile-pane {
   /* Turn the light OSM basemap into a quiet near-black one. */
   filter: invert(1) hue-rotate(180deg) brightness(0.62) contrast(1.1) saturate(0.25);
