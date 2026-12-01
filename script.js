@@ -373,6 +373,45 @@ const map = L.map("map", {
 
 map.createPane("heat").style.zIndex = 350;
 map.getPane("heat").classList.add("leaflet-heat-pane");
+
+/* ---------- Area labels ---------- */
+
+// Large, faint labels for Chicago's main sides, drawn above the glow and the
+// neighborhood lines. They never take the mouse, so hover still reaches the
+// neighborhoods underneath, and they fade out once street labels take over.
+const AREA_LABELS = [
+  { name: "Far North Side", at: [41.992, -87.725] },
+  { name: "North Side", at: [41.938, -87.672] },
+  { name: "Northwest Side", at: [41.947, -87.775] },
+  { name: "West Side", at: [41.873, -87.728] },
+  { name: "The Loop", at: [41.8815, -87.6295], cls: "area-label--loop" },
+  { name: "South Side", at: [41.798, -87.628] },
+  { name: "Southwest Side", at: [41.792, -87.725] },
+  { name: "Far South Side", at: [41.700, -87.625] },
+  { name: "Lake Michigan", at: [41.905, -87.545], cls: "area-label--water" }
+];
+
+map.createPane("areas").style.zIndex = 450;
+map.getPane("areas").style.pointerEvents = "none";
+
+AREA_LABELS.forEach(({ name, at, cls }) =>
+  L.marker(at, {
+    pane: "areas",
+    interactive: false,
+    keyboard: false,
+    icon: L.divIcon({
+      className: "area-label " + (cls || ""),
+      html: `<span>${name}</span>`,
+      iconSize: null
+    })
+  }).addTo(map)
+);
+
+function syncLabelZoom() {
+  map.getContainer().dataset.zoom = Math.round(map.getZoom());
+}
+map.on("zoomend", syncLabelZoom);
+syncLabelZoom();
 // Standard OpenStreetMap tiles, darkened with a CSS filter (see style.css),
 // so the dashboard needs no API key.
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
