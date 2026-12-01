@@ -349,10 +349,11 @@ function sparkline(row, year, w = 84, h = 26) {
   const d = xs.map((x, i) => `${i ? "L" : "M"}${x.toFixed(1)},${ys[i].toFixed(1)}`).join(" ");
   const sel = YEARS.indexOf(year);
   const id = "sg" + Math.random().toString(36).slice(2, 8);
-  const dot =
-    sel >= 0
-      ? `<circle cx="${xs[sel].toFixed(1)}" cy="${ys[sel].toFixed(1)}" r="2.8" fill="#fff"/>`
-      : "";
+  const at = sel >= 0 ? sel : vals.length - 1;
+  const dot = `<circle class="spark-dot" data-xs="${xs.map((x) => x.toFixed(1)).join(",")}"
+    data-ys="${ys.map((y) => y.toFixed(1)).join(",")}"
+    cx="${xs[at].toFixed(1)}" cy="${ys[at].toFixed(1)}" r="2.8" fill="#fff"
+    ${sel >= 0 ? "" : 'opacity="0"'}/>`;
   return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
     <defs><linearGradient id="${id}" x1="0" x2="1">
       <stop offset="0" stop-color="#b26eff"/><stop offset=".5" stop-color="#6ec8ff"/><stop offset="1" stop-color="#ff6ec4"/>
@@ -384,11 +385,12 @@ function neighborhoodName(feature) {
   return p.pri_neigh || p.community || p.name || p.sec_neigh || "Unknown neighborhood";
 }
 
-function boundaryStyle() {
+function boundaryStyle(feature) {
+  const tracked = Boolean(moveMap[neighborhoodName(feature)]);
   return {
-    color: "#ffffff",
-    weight: 0.6,
-    opacity: 0.12,
+    color: tracked ? "#d9d2ff" : "#a9a3c9",
+    weight: tracked ? 1 : 0.8,
+    opacity: tracked ? 0.5 : 0.28,
     fill: true,
     fillColor: "#000000",
     fillOpacity: 0
@@ -547,17 +549,194 @@ function updateTop3() {
           <h3>${escapeHtml(row.neighborhood)}</h3>
           <span class="count">${fmt.format(n)}</span>
         </div>
-        <div class="card-row">
-          <div>
+        <div class="card-body">
+          <figure class="mini">
+            <canvas class="mini-canvas" data-n="${escapeHtml(row.neighborhood)}"
+              role="img" aria-label="Time-lapse of student moves in ${escapeHtml(row.neighborhood)}, 2013 to 2017"></canvas>
+            <figcaption>Time-lapse</figcaption>
+          </figure>
+          <div class="card-side">
             <div class="meta">${delta === null ? "Peak: " + escapeHtml(peakYear(row)) : changeHtml(delta, n - delta) + " vs prior year"}</div>
             <div class="meta">${row.avg_rent ? money.format(row.avg_rent) + "/mo" : ""} · ${escapeHtml(TREND_ARROWS[row.rent_trend] || "")}</div>
+            ${sparkline(row, "timelapse", 120, 30)}
           </div>
-          ${sparkline(row, currentYear)}
         </div>
         <div class="summary">${escapeHtml(row.summary || "")}</div>
       </article>`;
     })
     .join("");
+  setupMinis();
+}
+
+/* ---------- Mini time-lapses (Top 3 cards) ---------- */
+
+const MINI_W = 120;
+const MINI_H = 104;
+const MINI_SEGMENTS = [1.4, 1.4, 1.4, 1.4, 2.6]; // seconds per year; last one holds before looping
+const MINI_FADE = 0.55;
+let geoByName = {};
+let pointsByNeighborhood = {};
+let minis = [];
+let miniFrame = null;
+
+function makeMini(canvas, row) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = MINI_W * dpr;
+  canvas.height = MINI_H * dpr;
+  canvas.style.width = MINI_W + "px";
+  canvas.style.height = MINI_H + "px";
+
+  const polys = (row.map_areas || [row.neighborhood]).flatMap((n) => geoByName[n] || []);
+  const ring = polys.flatMap((poly) => poly[0]);
+  const lats = ring.map((c) => c[1]);
+  const lngs = ring.map((c) => c[0]);
+  const lat0 = Math.min(...lats);
+  const lat1 = Math.max(...lats);
+  const lng0 = Math.min(...lngs);
+  const k = Math.cos(((lat0 + lat1) / 2) * (Math.PI / 180));
+  const spanX = (Math.max(...lngs) - lng0) * k;
+  const spanY = lat1 - lat0;
+  const pad = 10 * dpr;
+  const scale = Math.min((canvas.width - pad * 2) / spanX, (canvas.height - pad * 2 - 10 * dpr) / spanY);
+  const offX = (canvas.width - spanX * scale) / 2;
+  const offY = (canvas.height - 10 * dpr - spanY * scale) / 2;
+  const project = (lat, lng) => [offX + (lng - lng0) * k * scale, offY + (lat1 - lat) * scale];
+
+  const outline = new Path2D();
+  polys.forEach((poly) =>
+    poly.forEach((r) =>
+      r.forEach(([lng, lat], i) => {
+        const [x, y] = project(lat, lng);
+        i ? outline.lineTo(x, y) : outline.moveTo(x, y);
+      })
+    )
+  );
+
+  const years = (pointsByNeighborhood[row.neighborhood] || YEARS.map(() => [])).map((pts) =>
+    pts.map(([lat, lng]) => project(lat, lng))
+  );
+  const maxCount = Math.max(1, ...years.map((y) => y.length));
+
+  const gray = document.createElement("canvas");
+  gray.width = canvas.width;
+  gray.height = canvas.height;
+
+  const r = Math.round(8 * dpr);
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = r * 2;
+  const sctx = sprite.getContext("2d");
+  const g = sctx.createRadialGradient(r, r, 0, r, r, r);
+  g.addColorStop(0, "rgba(0,0,0,1)");
+  g.addColorStop(0.4, "rgba(0,0,0,0.45)");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  sctx.fillStyle = g;
+  sctx.fillRect(0, 0, r * 2, r * 2);
+
+  const card = canvas.closest(".card");
+  const dot = card && card.querySelector(".spark-dot");
+  return {
+    canvas,
+    ctx: canvas.getContext("2d"),
+    gray,
+    gctx: gray.getContext("2d", { willReadFrequently: true }),
+    sprite,
+    r,
+    dpr,
+    outline,
+    years,
+    alpha: Math.min(0.55, 11 / maxCount),
+    dot,
+    dotXs: dot ? dot.dataset.xs.split(",").map(Number) : [],
+    dotYs: dot ? dot.dataset.ys.split(",").map(Number) : [],
+    key: ""
+  };
+}
+
+function drawMini(m, a, b, e) {
+  const key = `${a}-${b}-${e.toFixed(3)}`;
+  if (key === m.key) return;
+  m.key = key;
+  const { canvas, ctx, gray, gctx, sprite, r } = m;
+
+  gctx.clearRect(0, 0, gray.width, gray.height);
+  [[a, 1 - e], [b, e]].forEach(([yi, w]) => {
+    if (w <= 0.001) return;
+    gctx.globalAlpha = m.alpha * w;
+    for (const [x, y] of m.years[yi]) gctx.drawImage(sprite, x - r, y - r);
+  });
+  gctx.globalAlpha = 1;
+
+  const img = gctx.getImageData(0, 0, gray.width, gray.height);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const al = d[i + 3];
+    if (!al) continue;
+    const l = al * 4;
+    d[i] = LUT[l];
+    d[i + 1] = LUT[l + 1];
+    d[i + 2] = LUT[l + 2];
+    d[i + 3] = al * 1.45 > 255 ? 255 : al * 1.45;
+  }
+  ctx.putImageData(img, 0, 0);
+
+  ctx.save();
+  ctx.lineWidth = 1 * m.dpr;
+  ctx.strokeStyle = "rgba(217, 210, 255, 0.55)";
+  ctx.stroke(m.outline);
+  ctx.restore();
+
+  const shown = e < 0.5 ? a : b;
+  ctx.font = `600 ${10 * m.dpr}px system-ui, sans-serif`;
+  ctx.fillStyle = "rgba(236, 233, 245, 0.85)";
+  ctx.textBaseline = "bottom";
+  ctx.fillText(YEARS[shown], 6 * m.dpr, canvas.height - 4 * m.dpr);
+  const count = Math.round(m.years[a].length * (1 - e) + m.years[b].length * e);
+  const label = fmt.format(count);
+  ctx.fillStyle = "rgba(155, 151, 173, 0.95)";
+  ctx.fillText(label, canvas.width - ctx.measureText(label).width - 6 * m.dpr, canvas.height - 4 * m.dpr);
+
+  if (m.dot) {
+    const x = m.dotXs[a] + (m.dotXs[b] - m.dotXs[a]) * e;
+    const y = m.dotYs[a] + (m.dotYs[b] - m.dotYs[a]) * e;
+    m.dot.setAttribute("cx", x.toFixed(1));
+    m.dot.setAttribute("cy", y.toFixed(1));
+    m.dot.removeAttribute("opacity");
+  }
+}
+
+function miniPhase(seconds) {
+  const total = MINI_SEGMENTS.reduce((s, v) => s + v, 0);
+  let t = seconds % total;
+  for (let i = 0; i < MINI_SEGMENTS.length; i++) {
+    if (t < MINI_SEGMENTS[i]) {
+      const hold = MINI_SEGMENTS[i] - MINI_FADE;
+      const f = t < hold ? 0 : (t - hold) / MINI_FADE;
+      const e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+      return [i, (i + 1) % YEARS.length, e];
+    }
+    t -= MINI_SEGMENTS[i];
+  }
+  return [0, 0, 0];
+}
+
+function setupMinis() {
+  cancelAnimationFrame(miniFrame);
+  if (!Object.keys(geoByName).length) return;
+  minis = [...els.top3.querySelectorAll("canvas.mini-canvas")].map((c) =>
+    makeMini(c, moveData.find((row) => row.neighborhood === c.dataset.n))
+  );
+  if (reduceMotion) {
+    const yi = YEARS.indexOf(currentYear) >= 0 ? YEARS.indexOf(currentYear) : YEARS.length - 1;
+    minis.forEach((m) => drawMini(m, yi, yi, 0));
+    return;
+  }
+  const start = performance.now();
+  const loop = (now) => {
+    const [a, b, e] = miniPhase((now - start) / 1000);
+    minis.forEach((m) => drawMini(m, a, b, e));
+    miniFrame = requestAnimationFrame(loop);
+  };
+  miniFrame = requestAnimationFrame(loop);
 }
 
 /* ---------- Play ---------- */
@@ -622,8 +801,18 @@ Promise.all([
       .filter((name) => !polygonNames.has(name))
       .forEach((name) => console.warn(`No map boundary named "${name}" in neighborhoods.geojson.`));
 
+    geo.features.forEach((f) => {
+      const g = f.geometry;
+      const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+      (geoByName[neighborhoodName(f)] ||= []).push(...polys);
+    });
+
     pointsByYear = pts.years.map(() => []);
-    for (const [lat, lng, y] of pts.points) pointsByYear[y].push([lat, lng]);
+    pts.neighborhoods.forEach((name) => (pointsByNeighborhood[name] = pts.years.map(() => [])));
+    for (const [lat, lng, y, n] of pts.points) {
+      pointsByYear[y].push([lat, lng]);
+      pointsByNeighborhood[pts.neighborhoods[n]][y].push([lat, lng]);
+    }
     allPoints = pointsByYear.flat();
 
     createBoundaries(geo);
