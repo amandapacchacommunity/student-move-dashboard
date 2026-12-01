@@ -1,167 +1,355 @@
 [
   {
+    "neighborhood": "Hyde Park",
+    "zip": "60637",
+    "years": {
+      "2013": 208,
+      "2014": 204,
+      "2015": 211,
+      "2016": 207,
+      "2017": 214
+    },
+    "avg_rent": 1450,
+    "rent_trend": "steady",
+    "summary": "Steady anchor of the South Side, driven by University of Chicago students living within walking distance of campus.",
+    "transit": "Metra Electric and the #6 Jackson Park Express"
+  },
+  {
+    "neighborhood": "Little Italy, UIC",
+    "zip": "60607",
+    "years": {
+      "2013": 158,
+      "2014": 168,
+      "2015": 163,
+      "2016": 176,
+      "2017": 189
+    },
+    "avg_rent": 1650,
+    "rent_trend": "up",
+    "summary": "UIC's front door. Demand climbs as the university adds students and older two-flats convert to shared rentals.",
+    "transit": "Blue Line (UIC-Halsted, Racine) and Pink Line"
+  },
+  {
+    "neighborhood": "Sheffield & DePaul",
+    "zip": "60614",
+    "years": {
+      "2013": 176,
+      "2014": 181,
+      "2015": 178,
+      "2016": 172,
+      "2017": 168
+    },
+    "avg_rent": 2050,
+    "rent_trend": "up",
+    "summary": "DePaul's home base. Still a top pick, but slipping slightly as rising rents push students west.",
+    "transit": "Red, Brown and Purple Lines at Fullerton"
+  },
+  {
     "neighborhood": "Lincoln Park",
     "zip": "60614",
     "years": {
-      "2013": 120,
-      "2014": 138,
-      "2015": 158,
-      "2016": 172,
-      "2017": 188
+      "2013": 148,
+      "2014": 163,
+      "2015": 171,
+      "2016": 169,
+      "2017": 165
     },
     "avg_rent": 2150,
     "rent_trend": "up",
-    "summary": "Very popular with undergraduates because of campus proximity, restaurants, and walkability.",
-    "transit": "Brown, Purple, and Red Line access"
+    "summary": "Popular with undergraduates for campus proximity, restaurants and walkability. Peaked mid-decade as rents rose.",
+    "transit": "Brown, Purple and Red Line access"
   },
   {
     "neighborhood": "Logan Square",
     "zip": "60647",
     "years": {
-      "2013": 82,
-      "2014": 101,
-      "2015": 124,
-      "2016": 144,
-      "2017": 163
+      "2013": 58,
+      "2014": 87,
+      "2015": 119,
+      "2016": 151,
+      "2017": 183
     },
     "avg_rent": 1825,
     "rent_trend": "up",
-    "summary": "Popular with both graduate and undergraduate students because of nightlife and Blue Line access.",
+    "summary": "The breakout story: tripled since 2013 as students followed the Blue Line, nightlife and lower rents.",
     "transit": "Blue Line and major bus routes"
   },
   {
     "neighborhood": "Lake View",
     "zip": "60657",
     "years": {
-      "2013": 76,
-      "2014": 94,
-      "2015": 118,
-      "2016": 136,
-      "2017": 151
+      "2013": 141,
+      "2014": 146,
+      "2015": 137,
+      "2016": 131,
+      "2017": 124
     },
     "avg_rent": 2000,
     "rent_trend": "up",
-    "summary": "Strong student appeal because of lake access, entertainment, and dense housing options.",
-    "transit": "Red, Brown, and Purple Line access"
+    "summary": "Lake access and dense housing keep it popular, though its share is easing as prices climb.",
+    "transit": "Red, Brown and Purple Line access"
+  },
+  {
+    "neighborhood": "Wicker Park",
+    "zip": "60622",
+    "years": {
+      "2013": 71,
+      "2014": 93,
+      "2015": 109,
+      "2016": 123,
+      "2017": 131
+    },
+    "avg_rent": 1950,
+    "rent_trend": "up",
+    "summary": "Draws art and design students with its music venues and a quick Blue Line ride downtown.",
+    "transit": "Blue Line at Damen and Division"
   },
   {
     "neighborhood": "Lower West Side",
     "zip": "60608",
     "years": {
-      "2013": 42,
-      "2014": 58,
-      "2015": 74,
-      "2016": 96,
-      "2017": 121
+      "2013": 31,
+      "2014": 53,
+      "2015": 79,
+      "2016": 104,
+      "2017": 127
     },
-    "avg_rent": 1680,
+    "avg_rent": 1500,
     "rent_trend": "up",
-    "summary": "Represents Pilsen in the city boundary data, with strong appeal from students seeking culture, food, and access to the Pink Line.",
-    "transit": "Pink Line and major east-west bus routes"
+    "summary": "Pilsen in the city's boundary data. Fast-rising pick for students drawn to its murals, food and lower rents near UIC.",
+    "transit": "Pink Line and east-west bus routes"
+  },
+  {
+    "neighborhood": "Rogers Park",
+    "zip": "60626",
+    "years": {
+      "2013": 119,
+      "2014": 127,
+      "2015": 136,
+      "2016": 142,
+      "2017": 151
+    },
+    "avg_rent": 1350,
+    "rent_trend": "steady",
+    "summary": "Loyola's lakeside neighborhood, among the most affordable student areas on the North Side.",
+    "transit": "Red Line (Loyola, Morse) and Metra UP-North"
+  },
+  {
+    "neighborhood": "Edgewater",
+    "zip": "60660",
+    "years": {
+      "2013": 79,
+      "2014": 85,
+      "2015": 91,
+      "2016": 95,
+      "2017": 101
+    },
+    "avg_rent": 1450,
+    "rent_trend": "steady",
+    "summary": "Overflow from Loyola plus graduate students wanting quieter, lake-adjacent blocks.",
+    "transit": "Red Line (Bryn Mawr, Granville)"
+  },
+  {
+    "neighborhood": "West Loop",
+    "zip": "60607",
+    "years": {
+      "2013": 38,
+      "2014": 57,
+      "2015": 83,
+      "2016": 103,
+      "2017": 117
+    },
+    "avg_rent": 2450,
+    "rent_trend": "up",
+    "summary": "Graduate and professional students arriving as new towers open near the medical and tech corridors.",
+    "transit": "Green and Pink Lines at Morgan"
+  },
+  {
+    "neighborhood": "Loop",
+    "zip": "60605",
+    "years": {
+      "2013": 89,
+      "2014": 97,
+      "2015": 103,
+      "2016": 109,
+      "2017": 113
+    },
+    "avg_rent": 2380,
+    "rent_trend": "up",
+    "summary": "Columbia College, Roosevelt and DePaul's Loop campus keep a dense core of students downtown.",
+    "transit": "All major CTA rail lines meet here"
+  },
+  {
+    "neighborhood": "Printers Row",
+    "zip": "60605",
+    "years": {
+      "2013": 44,
+      "2014": 51,
+      "2015": 56,
+      "2016": 58,
+      "2017": 61
+    },
+    "avg_rent": 2100,
+    "rent_trend": "steady",
+    "summary": "Converted lofts near Columbia College and Roosevelt.",
+    "transit": "Red Line (Harrison) and Metra"
+  },
+  {
+    "neighborhood": "Near South Side",
+    "zip": "60616",
+    "years": {
+      "2013": 69,
+      "2014": 84,
+      "2015": 97,
+      "2016": 111,
+      "2017": 119
+    },
+    "avg_rent": 2150,
+    "rent_trend": "up",
+    "summary": "South Loop high-rises, including large student residences near Roosevelt Road.",
+    "transit": "Red, Orange and Green Lines at Roosevelt"
+  },
+  {
+    "neighborhood": "Near North Side",
+    "zip": "60611",
+    "years": {
+      "2013": 108,
+      "2014": 117,
+      "2015": 125,
+      "2016": 129,
+      "2017": 133
+    },
+    "avg_rent": 2400,
+    "rent_trend": "up",
+    "summary": "Northwestern's Chicago campus keeps law and medical students in Streeterville despite high rents.",
+    "transit": "Red Line and dense CTA bus service",
+    "map_areas": [
+      "Streeterville",
+      "River North",
+      "Gold Coast",
+      "Magnificent Mile",
+      "Old Town",
+      "Rush & Division"
+    ]
+  },
+  {
+    "neighborhood": "Douglas",
+    "zip": "60616",
+    "years": {
+      "2013": 96,
+      "2014": 93,
+      "2015": 97,
+      "2016": 101,
+      "2017": 99
+    },
+    "avg_rent": 1300,
+    "rent_trend": "steady",
+    "summary": "Illinois Tech's neighborhood in Bronzeville. Steady, campus-driven demand.",
+    "transit": "Green Line (35th-Bronzeville-IIT) and Red Line"
   },
   {
     "neighborhood": "Bridgeport",
     "zip": "60608",
     "years": {
-      "2013": 30,
-      "2014": 39,
-      "2015": 52,
-      "2016": 68,
-      "2017": 84
+      "2013": 22,
+      "2014": 35,
+      "2015": 51,
+      "2016": 69,
+      "2017": 87
     },
-    "avg_rent": 1595,
+    "avg_rent": 1400,
     "rent_trend": "steady",
-    "summary": "Popular with students looking for quieter housing, local restaurants, and access to the South Side.",
-    "transit": "Orange Line nearby plus Archer bus corridor"
-  },
-  {
-    "neighborhood": "Garfield Ridge",
-    "zip": "60638",
-    "years": {
-      "2013": 18,
-      "2014": 24,
-      "2015": 31,
-      "2016": 43,
-      "2017": 57
-    },
-    "avg_rent": 1480,
-    "rent_trend": "steady",
-    "summary": "A practical stand-in for the Midway area, with relatively moderate rents and airport-area access.",
-    "transit": "Orange Line access near Midway and major road connections"
-  },
-  {
-    "neighborhood": "Near North Side",
-    "zip": "60610",
-    "years": {
-      "2013": 68,
-      "2014": 82,
-      "2015": 98,
-      "2016": 111,
-      "2017": 124
-    },
-    "avg_rent": 2400,
-    "rent_trend": "up",
-    "summary": "Convenient for students wanting a central location, though rent is comparatively high.",
-    "transit": "Red Line and dense CTA bus service"
+    "summary": "Quieter streets and moderate rents, rising as students spread south from UIC and Pilsen.",
+    "transit": "Orange Line (Halsted) and the Archer bus"
   },
   {
     "neighborhood": "Uptown",
     "zip": "60640",
     "years": {
-      "2013": 34,
-      "2014": 48,
-      "2015": 61,
-      "2016": 78,
-      "2017": 93
+      "2013": 61,
+      "2014": 67,
+      "2015": 73,
+      "2016": 79,
+      "2017": 86
     },
-    "avg_rent": 1700,
+    "avg_rent": 1500,
     "rent_trend": "down",
-    "summary": "Useful option for students seeking somewhat lower rents with solid transit access.",
+    "summary": "Lower rents with solid transit, popular with students commuting to Loyola or downtown.",
     "transit": "Red Line and lakefront express buses"
   },
   {
     "neighborhood": "Avondale",
     "zip": "60618",
     "years": {
-      "2013": 44,
-      "2014": 57,
-      "2015": 73,
-      "2016": 89,
-      "2017": 108
+      "2013": 17,
+      "2014": 29,
+      "2015": 47,
+      "2016": 63,
+      "2017": 81
     },
-    "avg_rent": 1710,
-    "rent_trend": "steady",
-    "summary": "Appeals to students who want a quieter residential setting with moderate rents.",
-    "transit": "Blue Line nearby and multiple bus corridors"
+    "avg_rent": 1550,
+    "rent_trend": "up",
+    "summary": "Emerging pick for students priced out of Logan Square, one Blue Line stop north.",
+    "transit": "Blue Line at Belmont and multiple bus corridors"
+  },
+  {
+    "neighborhood": "Ukrainian Village",
+    "zip": "60622",
+    "years": {
+      "2013": 37,
+      "2014": 47,
+      "2015": 61,
+      "2016": 69,
+      "2017": 77
+    },
+    "avg_rent": 1800,
+    "rent_trend": "up",
+    "summary": "Walkable blocks between Wicker Park and UIC, popular with art students.",
+    "transit": "Blue Line at Chicago and Division buses"
   },
   {
     "neighborhood": "Lincoln Square",
     "zip": "60625",
     "years": {
-      "2013": 28,
-      "2014": 36,
-      "2015": 49,
-      "2016": 64,
-      "2017": 79
+      "2013": 41,
+      "2014": 44,
+      "2015": 47,
+      "2016": 51,
+      "2017": 53
     },
-    "avg_rent": 1760,
+    "avg_rent": 1650,
     "rent_trend": "steady",
-    "summary": "A calmer neighborhood with neighborhood retail and a more relaxed atmosphere.",
-    "transit": "Brown Line and north side bus routes"
+    "summary": "A calmer neighborhood with local shops and a more relaxed pace.",
+    "transit": "Brown Line and North Side bus routes"
   },
   {
-    "neighborhood": "Loop",
-    "zip": "60605",
+    "neighborhood": "Kenwood",
+    "zip": "60615",
     "years": {
-      "2013": 51,
-      "2014": 63,
-      "2015": 81,
-      "2016": 96,
-      "2017": 117
+      "2013": 34,
+      "2014": 39,
+      "2015": 45,
+      "2016": 47,
+      "2017": 52
     },
-    "avg_rent": 2380,
-    "rent_trend": "up",
-    "summary": "Especially attractive to graduate students who value central access and commuting ease.",
-    "transit": "All major CTA rail lines connect through the Loop"
+    "avg_rent": 1400,
+    "rent_trend": "steady",
+    "summary": "Graduate students and families just north of the University of Chicago.",
+    "transit": "Metra Electric and the #4 Cottage Grove"
+  },
+  {
+    "neighborhood": "Garfield Ridge",
+    "zip": "60638",
+    "years": {
+      "2013": 11,
+      "2014": 14,
+      "2015": 19,
+      "2016": 22,
+      "2017": 27
+    },
+    "avg_rent": 1350,
+    "rent_trend": "steady",
+    "summary": "A stand-in for the Midway area, with moderate rents and airport-area access.",
+    "transit": "Orange Line at Midway and major road connections"
   }
 ]

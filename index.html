@@ -3,35 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>Chicago Student Housing Trends</title>
 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css" />
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-  />
 </head>
 <body>
   <header class="hero">
+    <span class="badge">Synthetic data</span>
     <h1>Chicago Student Housing Trends</h1>
     <p>
-      Synthetic dashboard showing neighborhood popularity for students moving
-      off campus in Chicago.
+      Where students moved when they left campus housing, 2013–2017.
+      Each point of light is one simulated move.
     </p>
   </header>
 
   <main class="layout">
     <aside class="sidebar">
       <section class="panel">
-        <h2>Choose Year</h2>
+        <h2>Year</h2>
         <div id="controls" class="controls">
-          <button data-year="2013" onclick="setYear('2013')">2013</button>
-          <button data-year="2014" onclick="setYear('2014')">2014</button>
-          <button data-year="2015" onclick="setYear('2015')">2015</button>
-          <button data-year="2016" onclick="setYear('2016')">2016</button>
-          <button data-year="2017" onclick="setYear('2017')">2017</button>
-          <button data-year="all" onclick="setYear('all')">All Time</button>
+          <button type="button" data-year="2013">2013</button>
+          <button type="button" data-year="2014">2014</button>
+          <button type="button" data-year="2015">2015</button>
+          <button type="button" data-year="2016">2016</button>
+          <button type="button" data-year="2017">2017</button>
+          <button type="button" data-year="all">All Time</button>
         </div>
+        <button type="button" id="play" class="play" aria-pressed="false">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span class="play-label">Play 2013 → 2017</span>
+        </button>
+      </section>
+
+      <section class="panel stats" aria-live="polite">
+        <div class="stat-label" id="stat-label">Students moving off campus</div>
+        <div class="stat-value" id="stat-value">–</div>
+        <div class="stat-change" id="stat-change"></div>
+        <div id="status" class="status">Loading dashboard data…</div>
       </section>
 
       <section class="panel">
@@ -40,18 +50,18 @@
       </section>
 
       <section class="panel">
-        <h2 id="legend-title">Students moving in</h2>
-        <div id="legend" aria-live="polite"></div>
-      </section>
-
-      <section class="panel">
-        <h2>Status</h2>
-        <div id="status">Loading dashboard data...</div>
+        <h2>Legend</h2>
+        <div class="legend-bar" id="legend-bar"></div>
+        <div class="legend-scale"><span>Fewer students</span><span>More</span></div>
+        <p class="legend-note">
+          Glow shows how densely moves cluster. A brighter year means more
+          students moved. Hover a neighborhood for its numbers.
+        </p>
       </section>
     </aside>
 
     <section class="map-panel">
-      <div id="map"></div>
+      <div id="map" aria-label="Map of student moves across Chicago neighborhoods"></div>
     </section>
   </main>
 
