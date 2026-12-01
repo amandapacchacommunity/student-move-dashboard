@@ -30,6 +30,10 @@ This type of model could support:
 ## Data Note
 All data is synthetic and created for demonstration purposes only.
 
+- `data/student_points.json` has one point per simulated student move, used for the heat map.
+- `data/student_moves.json` has yearly counts and details for each of the 23 neighborhoods. Its counts equal the number of points, so the map, cards and popups always agree.
+- Both files come from `tools/generate_data.py`. Points cluster near real campuses and CTA stations, but the counts are invented. Edit the `NEIGHBORHOODS` list and run `python3 tools/generate_data.py` to regenerate.
+
 ## About This Work
 This project is part of a broader portfolio focused on institutional insight, student support systems, and decision analytics.
 
