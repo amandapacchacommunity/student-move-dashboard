@@ -260,12 +260,42 @@ body {
   font-weight: 700;
 }
 
-.card-row {
+.card-body {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-top: 8px;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.card-side {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.card-side .spark {
+  margin-top: 4px;
+}
+
+.mini {
+  margin: 0;
+  flex: none;
+}
+
+.mini-canvas {
+  display: block;
+  border-radius: 10px;
+  background: #0b0a10;
+  border: 1px solid var(--panel-border);
+}
+
+.mini figcaption {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  text-align: center;
+  margin-top: 4px;
 }
 
 .meta {
