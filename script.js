@@ -464,7 +464,7 @@ function createBoundaries(geo) {
 /* ---------- Year changes ---------- */
 
 function setsFor(year) {
-  if (year === "all") return [{ points: allPoints, alpha: 0.42 }];
+  if (year === "all") return [{ points: allPoints, alpha: 0.24 }];
   return [{ points: pointsByYear[YEARS.indexOf(year)], alpha: 1 }];
 }
 
